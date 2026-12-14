@@ -1,50 +1,731 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geofrey | Network & Internet Technology Portfolio</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #111827;
+      --bg-card-hover: #1e293b;
+      --primary: #38bdf8;
+      --secondary: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ================= SPLASH SCREEN ================= */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      width: 90px;
+      height: 90px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #020617;
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.45);
+      animation: pulseLogo 1.8s infinite ease-in-out;
+      margin-bottom: 20px;
+    }
+
+    .splash-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .splash-subtitle {
+      color: var(--primary);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .loader-bar {
+      width: 220px;
+      height: 4px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loader-progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      animation: loadProgress 2.2s forwards ease-in-out;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      max-width: 1150px;
+      margin: auto;
+      padding: 5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h2 {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: #020617;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-thumbnail {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-thumbnail img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-thumbnail-caption {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.95), transparent);
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ================= SECTIONS COMMON ================= */
+    section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* ================= ABOUT SECTION ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      align-items: center;
+    }
+
+    .about-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 260px;
+    }
+
+    .about-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--primary);
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+    }
+
+    .highlight-item {
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    /* ================= SKILLS & THUMBNAIL CARDS ================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-thumb {
+      position: relative;
+      height: 175px;
+      overflow: hidden;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-thumb img {
+      transform: scale(1.06);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(2, 6, 23, 0.85);
+      color: var(--primary);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .card-body {
+      padding: 1.4rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* ================= CONTACT SECTION ================= */
+    .contact-box {
+      background: linear-gradient(135deg, #111827, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 2rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-pill {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 850px) {
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      nav ul {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <nav>
-        <h2>MyPortfolio</h2>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-    </nav>
+  <!-- ================= SPLASHING PAGE ================= -->
+  <div id="splash-screen">
+    <div class="splash-logo">G</div>
+    <div class="splash-title">Geofrey Portfolio</div>
+    <div class="splash-subtitle">Network &amp; Internet Technology</div>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
 
-    <section id="home">
-        <h1>Hello, I'm Geofrey</h1>
-        <h2>Network & Internet Technology Student</h2>
-        <p>Welcome to my personal portfolio website.</p>
-        <a href="#about" class="btn">Discover More</a>
-    </section>
+  <!-- ================= NAVIGATION ================= -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">My<span>Portfolio</span></a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>I am a student passionate about Networking,
-        Cybersecurity and Web Development.</p>
-    </section>
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="hero">
+    <div>
+      <span class="badge">Available for Networking &amp; Web Projects</span>
+      <h1>Hello, I'm <span>Geofrey</span></h1>
+      <h2>Network &amp; Internet Technology Student</h2>
+      <p>
+        Welcome to my personal portfolio website. I design secure network infrastructures,
+        explore cybersecurity defense strategies, and build responsive modern websites.
+      </p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn btn-primary">Discover More</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
 
-    <section id="skills">
-        <h2>My Skills</h2>
-        <p>HTML | CSS | Networking | Cybersecurity</p>
-    </section>
+    <div class="hero-thumbnail">
+      <img
+        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80"
+        alt="Network Server Infrastructure Thumbnail"
+      />
+      <div class="hero-thumbnail-caption">
+        Network Engineering • Cybersecurity • Web Development
+      </div>
+    </div>
+  </section>
 
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>Email: your-email:kwizerageofrey984@gmai.com</p>
-    </section>
+  <!-- ================= ABOUT SECTION ================= -->
+  <section id="about">
+    <div class="section-header">
+      <h2>About Me</h2>
+      <p>Get to know my background, technical focus, and passion for internet technologies.</p>
+    </div>
 
-    <footer>
-        <p>Copyright 2026 - Geofrey</p>
-    </footer>
+    <div class="about-grid">
+      <div class="about-thumb">
+        <img
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+          alt="Technology Hardware Thumbnail"
+        />
+      </div>
+      <div class="about-content">
+        <h3>Passionate About Connected &amp; Secure Systems</h3>
+        <p>
+          I am a Network &amp; Internet Technology student passionate about Networking,
+          Cybersecurity, and Web Development. I enjoy configuring routers, switches, and servers,
+          securing digital infrastructures, and creating clean web interfaces.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">Routing &amp; Switching (LAN/WAN)</div>
+          <div class="highlight-item">Network &amp; System Security</div>
+          <div class="highlight-item">Windows Server Administration</div>
+          <div class="highlight-item">Frontend Web Design</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script src="script.js"></script>
+  <!-- ================= SKILLS WITH THUMBNAILS ================= -->
+  <section id="skills">
+    <div class="section-header">
+      <h2>My Skills</h2>
+      <p>Core technical areas I study, practice, and build solutions with.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80"
+            alt="Computer Networking Thumbnail"
+          />
+          <span class="card-tag">Infrastructure</span>
+        </div>
+        <div class="card-body">
+          <h3>Networking</h3>
+          <p>
+            IPv4/IPv6 addressing, subnetting, TCP/IP &amp; OSI models, DHCP/DNS configuration,
+            and wireless/wired LAN setup.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80"
+            alt="Cybersecurity Thumbnail"
+          />
+          <span class="card-tag">Security</span>
+        </div>
+        <div class="card-body">
+          <h3>Cybersecurity</h3>
+          <p>
+            Network threat analysis, firewall policies, access control, vulnerability awareness,
+            and secure system hardening.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+            alt="HTML Web Development Thumbnail"
+          />
+          <span class="card-tag">Frontend</span>
+        </div>
+        <div class="card-body">
+          <h3>HTML</h3>
+          <p>
+            Semantic HTML5 structure, accessible web layouts, clean document hierarchy,
+            and SEO-friendly markup.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=800&q=80"
+            alt="CSS Styling Thumbnail"
+          />
+          <span class="card-tag">Design</span>
+        </div>
+        <div class="card-body">
+          <h3>CSS</h3>
+          <p>
+            Responsive Flexbox &amp; CSS Grid layouts, custom animations, modern dark-mode UI,
+            and mobile-first styling.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED PROJECTS WITH THUMBNAILS ================= -->
+  <section id="projects">
+    <div class="section-header">
+      <h2>Featured Projects</h2>
+      <p>Practical labs and web projects showcasing my hands-on work.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80"
+            alt="Indoor Wireless Network Setup Thumbnail"
+          />
+          <span class="card-tag">Networking Lab</span>
+        </div>
+        <div class="card-body">
+          <h3>Indoor Wireless Network Setup</h3>
+          <p>
+            Configured secure enterprise Wi-Fi access points, IP addressing, DHCP scopes,
+            and signal coverage optimization.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+            alt="Windows Server & Active Directory Thumbnail"
+          />
+          <span class="card-tag">Systems Admin</span>
+        </div>
+        <div class="card-body">
+          <h3>Windows Server &amp; Active Directory</h3>
+          <p>
+            Implemented domain controller services, user group policies, DNS resolution,
+            and centralized network authentication.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80"
+            alt="Personal Portfolio Website Thumbnail"
+          />
+          <span class="card-tag">Web Dev</span>
+        </div>
+        <div class="card-body">
+          <h3>Personal Portfolio Website</h3>
+          <p>
+            Designed and deployed a responsive portfolio hosted on GitHub Pages featuring
+            a custom splash screen and project showcase.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Contact Me</h2>
+      <p>Interested in collaborating or discussing networking and web projects? Reach out anytime.</p>
+      <div class="contact-links">
+        <a href="mailto:kwizerageofrey984@gmail.com" class="contact-pill">
+          Email: kwizerageofrey984@gmail.com
+        </a>
+        <a href="https://github.com/kwizerageofrey984-afk" target="_blank" rel="noopener" class="contact-pill">
+          GitHub: @kwizerageofrey984-afk
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>&copy; 2026 Geofrey — Network &amp; Internet Technology Portfolio. All rights reserved.</p>
+  </footer>
+
+  <!-- ================= SPLASH SCREEN SCRIPT ================= -->
+  <script>
+    window.addEventListener('load', () => {
+      const splash = document.getElementById('splash-screen');
+      setTimeout(() => {
+        splash.classList.add('hidden');
+      }, 2200);
+    });
+  </script>
+
 </body>
 </html>
